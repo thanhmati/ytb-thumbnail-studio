@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Thumbnail Studio cho YouTube",
+    "description": "Tên extension hiển thị trên Chrome Web Store"
+  },
+  "extDescription": {
+    "message": "Chỉnh sửa & cập nhật hàng loạt thumbnail ngay trên YouTube Studio với chữ tiếng Việt, số tập, template và xem trước trực tiếp.",
+    "description": "Mô tả ngắn (<= 132 ký tự)"
+  }
+}

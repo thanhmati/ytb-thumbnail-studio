@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  accent-color: #ff4e45;
+  scrollbar-color: #52525b #18181b;
+  scrollbar-width: auto;
+}
+
+::selection {
+  background-color: rgba(255, 78, 69, 0.35);
+  color: #ffffff;
+}
+
+body {
+  margin: 0;
+  font-family: "Be Vietnam Pro", "Roboto", system-ui, -apple-system, sans-serif;
+  background-color: #0f0f0f;
+  color: #f1f1f1;
+}
+
+/* Native <dialog> best practices (Modern Web Guidance) */
+dialog:modal {
+  margin: auto;
+  overscroll-behavior: contain;
+  background-color: #18181b;
+  color: #f1f1f1;
+  border: 1px solid #2e2e34;
+  border-radius: 16px;
+  padding: 0;
+  max-width: min(92vw, 960px);
+  max-height: 90vh;
+  box-shadow: 0 25px 65px rgba(0, 0, 0, 0.75);
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+textarea {
+  resize: vertical;
+  field-sizing: content;
+}
+
+input:not(input[type="range"]):user-invalid {
+  border-color: #f87171;
+}
+
+.checker-bg {
+  background-color: #18181b;
+  background-image:
+    linear-gradient(45deg, #242429 25%, transparent 25%),
+    linear-gradient(-45deg, #242429 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #242429 75%),
+    linear-gradient(-45deg, transparent 75%, #242429 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}

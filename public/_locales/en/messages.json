@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Thumbnail Studio for YouTube",
+    "description": "Extension name shown in Chrome Web Store"
+  },
+  "extDescription": {
+    "message": "Edit and bulk-update video thumbnails right inside YouTube Studio with custom text, episode badges, templates, and live previews.",
+    "description": "Short extension description (<= 132 chars)"
+  }
+}
