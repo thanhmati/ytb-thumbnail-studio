@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { resolveTemplateText, splitVideoTitle } from './variables';
 import { createDefaultDesign } from './starterTemplates';
+import { compareSemver, isNewerVersion } from './version';
 
 describe('splitVideoTitle', () => {
   it('splits standard YouTube series titles using pipe separator', () => {
@@ -45,5 +46,15 @@ describe('createDefaultDesign', () => {
     expect(def.background.type).toBe('video');
     expect(def.background.overlayOpacity).toBe(0);
     expect(def.layers).toEqual([]);
+  });
+});
+
+describe('version comparison', () => {
+  it('accurately detects newer semver versions', () => {
+    expect(isNewerVersion('1.0.2', '1.0.1')).toBe(true);
+    expect(isNewerVersion('v1.2.0', '1.0.9')).toBe(true);
+    expect(isNewerVersion('1.0.2', '1.0.2')).toBe(false);
+    expect(isNewerVersion('1.0.1', '1.0.2')).toBe(false);
+    expect(compareSemver('2.0.0', '1.9.9')).toBe(1);
   });
 });

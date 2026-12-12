@@ -116,6 +116,15 @@ export interface BulkVideoOverride {
   textOverrides?: Record<string, string>;
 }
 
+export interface UpdateStatus {
+  currentVersion: string;
+  latestVersion: string;
+  hasUpdate: boolean;
+  downloadUrl: string;
+  notes?: string;
+  checkedAt: number;
+}
+
 export type BackgroundRequest =
   | {
       type: 'UPLOAD_THUMBNAIL';
@@ -131,6 +140,12 @@ export type BackgroundRequest =
   | {
       type: 'OPEN_EDITOR_TAB';
       hash?: string;
+    }
+  | {
+      type: 'GET_UPDATE_STATUS';
+    }
+  | {
+      type: 'CHECK_FOR_UPDATES';
     };
 
 export type StudioContentRequest =
