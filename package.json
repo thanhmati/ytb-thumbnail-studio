@@ -1,6 +1,6 @@
 {
   "name": "ytb-thumbnail-studio",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "description": "Chrome Extension chỉnh sửa thumbnail nhanh & hàng loạt ngay trên YouTube Studio",
   "type": "module",
