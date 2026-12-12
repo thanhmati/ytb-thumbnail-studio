@@ -656,9 +656,11 @@ export const App: React.FC = () => {
       {/* Top Header Bar */}
       <header className="h-14 shrink-0 border-b border-zinc-800 bg-[#16161a] px-3.5 flex items-center gap-3">
         <div className="flex items-center gap-2 shrink-0">
-          <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-red-500 to-rose-700 flex items-center justify-center font-black text-xs text-white shadow">
-            TS
-          </div>
+          <img
+            src="./icons/icon-48.png"
+            alt="Thumbnail Studio"
+            className="w-7 h-7 rounded-lg shadow shrink-0"
+          />
           <div className="leading-tight hidden sm:block">
             <div className="text-xs font-bold text-white">{t('appName')}</div>
             <div className="text-[10px] text-zinc-400 truncate max-w-[210px]">

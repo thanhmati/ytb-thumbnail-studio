@@ -1,5 +1,5 @@
 import React from 'react';
-import { CheckCircle2, ExternalLink, LayoutTemplate, Youtube } from 'lucide-react';
+import { ExternalLink, LayoutTemplate, Youtube } from 'lucide-react';
 import { CREATOR_INFO, useI18n } from '../shared/i18n';
 import { sendBackgroundMessage } from '../shared/messaging';
 
@@ -26,9 +26,11 @@ export const PopupApp: React.FC = () => {
       {/* Header + Language switcher */}
       <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-zinc-800">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-red-500 to-rose-700 flex items-center justify-center font-black text-xs text-white shadow shrink-0">
-            TS
-          </div>
+          <img
+            src="./icons/icon-48.png"
+            alt="Thumbnail Studio"
+            className="w-8 h-8 rounded-lg shadow shrink-0"
+          />
           <div className="min-w-0">
             <h1 className="text-sm font-bold text-white leading-tight truncate">
               {t('appName')}
@@ -50,17 +52,6 @@ export const PopupApp: React.FC = () => {
               {lang}
             </button>
           ))}
-        </div>
-      </div>
-
-      {/* Zero-OAuth Ready Status Card */}
-      <div className="rounded-xl p-3 border bg-emerald-500/10 border-emerald-500/30 flex items-center gap-2.5">
-        <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
-        <div className="min-w-0">
-          <div className="font-semibold text-white">{t('popupReadyTitle')}</div>
-          <div className="text-[11px] text-zinc-300 leading-snug mt-0.5">
-            {t('popupReadyDesc')}
-          </div>
         </div>
       </div>
 

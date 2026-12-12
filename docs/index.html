@@ -3,18 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Thumbnail Studio cho YouTube — Tải miễn phí & Hướng dẫn cài đặt</title>
+    <title>Thumbnail Studio cho YouTube — Tải miễn phí &amp; Hướng dẫn cài đặt</title>
+    <link rel="icon" type="image/png" href="./icon-128.png" />
     <meta
       name="description"
-      content="Chỉnh sửa và cập nhật hàng loạt thumbnail ngay trên YouTube Studio miễn phí 100%, không cần đăng nhập API."
+      content="Chỉnh sửa và cập nhật hàng loạt thumbnail ngay trên YouTube Studio miễn phí 100%, cài đặt đơn giản trong 1 phút."
     />
     <style>
       :root {
         color-scheme: dark;
-        --bg: #0b0b0e;
-        --surface: #141419;
-        --surface-2: #1c1c23;
-        --border: rgba(255, 255, 255, 0.1);
+        --bg: #09090c;
+        --surface: #131318;
+        --surface-2: #1b1b22;
+        --border: rgba(255, 255, 255, 0.09);
+        --border-strong: rgba(255, 255, 255, 0.16);
         --text: #f4f4f5;
         --muted: #a1a1aa;
         --red: #ef4444;
@@ -27,28 +29,42 @@
         box-sizing: border-box;
       }
 
+      html {
+        scroll-behavior: smooth;
+      }
+
       body {
         margin: 0;
         font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        background: radial-gradient(circle at top center, rgba(220, 38, 38, 0.16), transparent 48%),
+        background:
+          radial-gradient(ellipse 80% 45% at 50% -10%, rgba(239, 68, 68, 0.22), transparent 65%),
+          radial-gradient(ellipse 50% 30% at 85% 20%, rgba(250, 204, 21, 0.07), transparent 60%),
           var(--bg);
         color: var(--text);
         line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
       }
 
       .container {
-        max-width: 960px;
+        max-width: 920px;
         margin: 0 auto;
-        padding: 24px 20px 72px;
+        padding: 20px 20px 80px;
       }
 
+      /* Top Nav */
       header {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 16px;
-        padding-bottom: 24px;
-        border-bottom: 1px solid var(--border);
+        padding: 12px 16px;
+        background: rgba(19, 19, 24, 0.78);
+        backdrop-filter: blur(12px);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        position: sticky;
+        top: 14px;
+        z-index: 20;
       }
 
       .brand {
@@ -59,22 +75,17 @@
         color: inherit;
       }
 
-      .logo {
-        width: 40px;
-        height: 40px;
-        border-radius: 12px;
-        background: linear-gradient(135deg, #ff2634, #b91c1c);
-        display: grid;
-        place-items: center;
-        font-weight: 900;
-        font-size: 15px;
-        color: #fff;
-        box-shadow: 0 8px 24px rgba(220, 38, 38, 0.35);
+      .brand-logo {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        box-shadow: 0 6px 20px rgba(220, 38, 38, 0.35);
+        display: block;
       }
 
       .brand-title {
         font-weight: 800;
-        font-size: 16px;
+        font-size: 15px;
         line-height: 1.2;
       }
 
@@ -85,7 +96,7 @@
 
       .lang-switch {
         display: inline-flex;
-        background: var(--surface);
+        background: #0d0d11;
         border: 1px solid var(--border);
         border-radius: 10px;
         padding: 3px;
@@ -97,9 +108,10 @@
         color: var(--muted);
         font-size: 12px;
         font-weight: 700;
-        padding: 5px 10px;
+        padding: 5px 11px;
         border-radius: 7px;
         cursor: pointer;
+        transition: background 0.15s ease, color 0.15s ease;
       }
 
       .lang-switch button.active {
@@ -107,9 +119,28 @@
         color: #fff;
       }
 
+      /* Hero */
       .hero {
         text-align: center;
-        padding: 48px 0 36px;
+        padding: 54px 0 38px;
+      }
+
+      .hero-icon-wrap {
+        width: 76px;
+        height: 76px;
+        margin: 0 auto 20px;
+        padding: 6px;
+        border-radius: 22px;
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.02));
+        border: 1px solid var(--border-strong);
+        box-shadow: 0 20px 50px rgba(220, 38, 38, 0.28);
+      }
+
+      .hero-icon-wrap img {
+        width: 100%;
+        height: 100%;
+        border-radius: 16px;
+        display: block;
       }
 
       .badge {
@@ -118,27 +149,28 @@
         gap: 8px;
         padding: 6px 14px;
         border-radius: 999px;
-        background: rgba(52, 211, 153, 0.12);
-        border: 1px solid rgba(52, 211, 153, 0.35);
+        background: rgba(52, 211, 153, 0.1);
+        border: 1px solid rgba(52, 211, 153, 0.3);
         color: var(--emerald);
-        font-size: 12px;
+        font-size: 12.5px;
         font-weight: 700;
         margin-bottom: 18px;
       }
 
       h1 {
-        font-size: clamp(1.9rem, 4.2vw, 2.85rem);
-        line-height: 1.18;
-        margin: 0 auto 14px;
+        font-size: clamp(2rem, 4.4vw, 3rem);
+        line-height: 1.16;
+        margin: 0 auto 16px;
         max-width: 760px;
-        letter-spacing: -0.02em;
+        letter-spacing: -0.025em;
+        font-weight: 900;
       }
 
       .hero p {
-        color: var(--muted);
-        font-size: 1.05rem;
-        max-width: 650px;
-        margin: 0 auto 28px;
+        color: #b4b4bd;
+        font-size: 1.06rem;
+        max-width: 620px;
+        margin: 0 auto 30px;
       }
 
       .cta-row {
@@ -152,74 +184,120 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 8px;
-        padding: 14px 24px;
-        border-radius: 12px;
+        gap: 9px;
+        padding: 15px 28px;
+        border-radius: 14px;
         font-weight: 700;
-        font-size: 15px;
+        font-size: 15.5px;
         text-decoration: none;
         cursor: pointer;
         border: 1px solid transparent;
-        transition: transform 0.12s ease, filter 0.12s ease;
+        transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
       }
 
       .btn:hover {
-        transform: translateY(-1px);
-        filter: brightness(1.08);
+        transform: translateY(-2px);
+        filter: brightness(1.07);
       }
 
       .btn-primary {
-        background: linear-gradient(135deg, #ef4444, #dc2626);
+        background: linear-gradient(135deg, #ff3b3b, #dc2626);
         color: #fff;
-        box-shadow: 0 12px 32px rgba(220, 38, 38, 0.4);
+        box-shadow: 0 14px 36px rgba(220, 38, 38, 0.42);
       }
 
       .btn-secondary {
         background: var(--surface-2);
         color: var(--text);
-        border-color: var(--border);
+        border-color: var(--border-strong);
       }
 
       .browsers-note {
-        margin-top: 14px;
-        font-size: 12.5px;
-        color: var(--muted);
-      }
-
-      .features {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 14px;
-        margin: 28px 0 52px;
-      }
-
-      .feature-card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        padding: 18px;
-      }
-
-      .feature-card h3 {
-        margin: 0 0 6px;
-        font-size: 15px;
-      }
-
-      .feature-card p {
-        margin: 0;
+        margin-top: 16px;
         font-size: 13px;
         color: var(--muted);
       }
 
+      /* Balanced 2x2 Feature Grid */
+      .features {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin: 24px 0 60px;
+      }
+
+      .feature-card {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 20px 22px;
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        transition: border-color 0.15s ease;
+      }
+
+      .feature-card:hover {
+        border-color: var(--border-strong);
+      }
+
+      .f-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 11px;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        font-size: 18px;
+      }
+
+      .f-icon.red {
+        background: rgba(239, 68, 68, 0.14);
+        border: 1px solid rgba(239, 68, 68, 0.3);
+      }
+      .f-icon.amber {
+        background: rgba(250, 204, 21, 0.13);
+        border: 1px solid rgba(250, 204, 21, 0.3);
+      }
+      .f-icon.sky {
+        background: rgba(56, 189, 248, 0.13);
+        border: 1px solid rgba(56, 189, 248, 0.3);
+      }
+      .f-icon.emerald {
+        background: rgba(52, 211, 153, 0.13);
+        border: 1px solid rgba(52, 211, 153, 0.3);
+      }
+
+      .feature-card h3 {
+        margin: 0 0 5px;
+        font-size: 15.5px;
+        font-weight: 700;
+      }
+
+      .feature-card p {
+        margin: 0;
+        font-size: 13.5px;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      /* Install Guide */
+      .section-header {
+        text-align: center;
+        margin-bottom: 28px;
+      }
+
       .section-title {
-        font-size: 1.5rem;
+        font-size: 1.65rem;
         margin: 0 0 8px;
+        font-weight: 800;
+        letter-spacing: -0.015em;
       }
 
       .section-sub {
         color: var(--muted);
-        margin: 0 0 24px;
-        font-size: 14px;
+        margin: 0;
+        font-size: 14.5px;
       }
 
       .steps {
@@ -229,23 +307,23 @@
 
       .step {
         display: grid;
-        grid-template-columns: 44px 1fr;
-        gap: 16px;
+        grid-template-columns: 48px 1fr;
+        gap: 18px;
         background: var(--surface);
         border: 1px solid var(--border);
-        border-radius: 16px;
-        padding: 20px;
+        border-radius: 18px;
+        padding: 22px;
       }
 
       .step-num {
-        width: 44px;
-        height: 44px;
-        border-radius: 12px;
-        background: rgba(239, 68, 68, 0.16);
-        border: 1px solid rgba(239, 68, 68, 0.4);
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        background: linear-gradient(145deg, rgba(239, 68, 68, 0.22), rgba(239, 68, 68, 0.08));
+        border: 1px solid rgba(239, 68, 68, 0.42);
         color: #fca5a5;
         font-weight: 900;
-        font-size: 18px;
+        font-size: 19px;
         display: grid;
         place-items: center;
         flex-shrink: 0;
@@ -253,7 +331,8 @@
 
       .step h3 {
         margin: 0 0 6px;
-        font-size: 16px;
+        font-size: 16.5px;
+        font-weight: 700;
       }
 
       .step p {
@@ -262,49 +341,73 @@
         color: #d4d4d8;
       }
 
+      .os-pills {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin: 10px 0;
+      }
+
+      .os-pill {
+        background: #0e0e13;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px 12px;
+        font-size: 13px;
+        color: #d4d4d8;
+      }
+
+      .os-pill strong {
+        color: #fff;
+        display: block;
+        margin-bottom: 2px;
+      }
+
       .copy-bar {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
+        gap: 10px;
         background: #09090b;
-        border: 1px solid rgba(250, 204, 21, 0.35);
-        border-radius: 10px;
-        padding: 6px 8px 6px 14px;
+        border: 1px solid rgba(250, 204, 21, 0.4);
+        border-radius: 11px;
+        padding: 7px 8px 7px 14px;
         margin-top: 4px;
       }
 
       .copy-bar code {
         color: var(--amber);
         font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 13.5px;
+        font-size: 14px;
+        font-weight: 600;
       }
 
       .copy-btn {
-        background: var(--surface-2);
+        background: var(--red-dark);
         color: #fff;
-        border: 1px solid var(--border);
-        border-radius: 7px;
-        padding: 6px 12px;
-        font-size: 12px;
+        border: 0;
+        border-radius: 8px;
+        padding: 7px 14px;
+        font-size: 12.5px;
         font-weight: 700;
         cursor: pointer;
+        transition: filter 0.12s ease;
       }
 
       .copy-btn:hover {
-        background: var(--red-dark);
+        filter: brightness(1.12);
       }
 
       .ui-mockup {
         margin-top: 10px;
-        background: #101014;
+        background: #0d0d12;
         border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 12px 14px;
+        border-radius: 12px;
+        padding: 12px 16px;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 12px;
-        font-size: 12.5px;
+        font-size: 13px;
         color: #e4e4e7;
         flex-wrap: wrap;
       }
@@ -312,14 +415,14 @@
       .toggle-pill {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
+        gap: 9px;
         color: #93c5fd;
         font-weight: 600;
       }
 
       .toggle-track {
-        width: 34px;
-        height: 18px;
+        width: 36px;
+        height: 20px;
         border-radius: 999px;
         background: #3b82f6;
         position: relative;
@@ -330,34 +433,38 @@
         position: absolute;
         top: 2px;
         right: 2px;
-        width: 14px;
-        height: 14px;
+        width: 16px;
+        height: 16px;
         border-radius: 50%;
         background: #fff;
       }
 
       .fake-chrome-btn {
-        padding: 6px 12px;
+        padding: 7px 14px;
         border-radius: 8px;
         background: #27272a;
         border: 1px solid #52525b;
         color: #93c5fd;
         font-weight: 600;
-        font-size: 12px;
+        font-size: 12.5px;
       }
 
       .tip-box {
         margin-top: 10px;
-        padding: 10px 14px;
-        border-radius: 10px;
+        padding: 11px 14px;
+        border-radius: 11px;
         background: rgba(250, 204, 21, 0.08);
-        border: 1px solid rgba(250, 204, 21, 0.28);
+        border: 1px solid rgba(250, 204, 21, 0.26);
         color: #fef08a;
         font-size: 13px;
       }
 
+      /* FAQ */
       .faq {
-        margin-top: 52px;
+        margin-top: 60px;
+      }
+
+      .faq-list {
         display: grid;
         gap: 12px;
       }
@@ -365,8 +472,8 @@
       details {
         background: var(--surface);
         border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 14px 18px;
+        border-radius: 14px;
+        padding: 16px 20px;
       }
 
       summary {
@@ -382,7 +489,7 @@
       }
 
       footer {
-        margin-top: 56px;
+        margin-top: 64px;
         padding-top: 24px;
         border-top: 1px solid var(--border);
         display: flex;
@@ -404,7 +511,11 @@
         text-decoration: underline;
       }
 
-      @media (max-width: 600px) {
+      @media (max-width: 700px) {
+        .features,
+        .os-pills {
+          grid-template-columns: 1fr;
+        }
         .step {
           grid-template-columns: 1fr;
         }
@@ -414,13 +525,13 @@
   <body>
     <div class="container">
       <header>
-        <div class="brand">
-          <div class="logo">TS</div>
+        <a class="brand" href="#">
+          <img class="brand-logo" src="./icon-128.png" alt="Thumbnail Studio Logo" />
           <div>
             <div class="brand-title" data-i18n="brandTitle">Thumbnail Studio cho YouTube</div>
             <div class="brand-sub" data-i18n="brandSub">Bởi Đỗ Tấn Thành • Lập trình FullStack</div>
           </div>
-        </div>
+        </a>
         <div class="lang-switch">
           <button type="button" id="btn-vi" class="active">VI</button>
           <button type="button" id="btn-en">EN</button>
@@ -428,7 +539,10 @@
       </header>
 
       <section class="hero">
-        <div class="badge" data-i18n="badge">✓ Miễn phí 100% • Không cần cấu hình API / OAuth</div>
+        <div class="hero-icon-wrap">
+          <img src="./icon-128.png" alt="Thumbnail Studio Icon" />
+        </div>
+        <div class="badge" data-i18n="badge">✓ Miễn phí 100% • Cài đặt dễ dàng trong 1 phút</div>
         <h1 data-i18n="heroTitle">Chỉnh sửa &amp; Cập nhật hàng loạt Thumbnail ngay trên YouTube Studio</h1>
         <p data-i18n="heroDesc">
           Thêm chữ tiếng Việt, nhãn số tập, logo, lưu template dùng lại và xem trước kiểu YouTube Desktop &amp; Mobile trực tiếp ngay trong tab YouTube Studio của bạn.
@@ -436,10 +550,15 @@
 
         <div class="cta-row">
           <a id="download-btn" class="btn btn-primary" href="#" target="_blank" rel="noreferrer">
-            ⬇ <span data-i18n="downloadBtn">Tải Extension miễn phí (.zip)</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span data-i18n="downloadBtn">Tải Extension miễn phí (.zip)</span>
           </a>
-          <a id="releases-btn" class="btn btn-secondary" href="#" target="_blank" rel="noreferrer">
-            <span data-i18n="allReleasesBtn">Xem tất cả phiên bản trên GitHub</span>
+          <a class="btn btn-secondary" href="#install">
+            <span data-i18n="guideBtn">Xem hướng dẫn cài (1 phút)</span>
           </a>
         </div>
         <div class="browsers-note" data-i18n="browsersNote">
@@ -449,28 +568,42 @@
 
       <section class="features">
         <div class="feature-card">
-          <h3 data-i18n="f1Title">Sửa trực tiếp trên Studio</h3>
-          <p data-i18n="f1Desc">Bấm nút ✎ Sửa trên từng video hoặc tick chọn nhiều video để sửa hàng loạt không cần mở phần mềm ngoài.</p>
+          <div class="f-icon red">✎</div>
+          <div>
+            <h3 data-i18n="f1Title">Sửa trực tiếp trên YouTube Studio</h3>
+            <p data-i18n="f1Desc">Bấm nút Sửa trên từng video hoặc tick chọn nhiều video để cập nhật hàng loạt không cần dùng phần mềm thiết kế ngoài.</p>
+          </div>
         </div>
         <div class="feature-card">
-          <h3 data-i18n="f2Title">Font tiếng Việt đẹp sẵn</h3>
-          <p data-i18n="f2Desc">Tích hợp sẵn 6 font tiếng Việt sắc nét, viền chữ, đổ bóng, nhãn số tập, dán logo bằng Ctrl/Cmd+V.</p>
+          <div class="f-icon amber">Aa</div>
+          <div>
+            <h3 data-i18n="f2Title">Font tiếng Việt đẹp &amp; Logo nhanh</h3>
+            <p data-i18n="f2Desc">Tích hợp sẵn 6 font tiếng Việt sắc nét, viền chữ, đổ bóng, nhãn số tập tự tăng, dán logo trực tiếp bằng Ctrl/Cmd+V.</p>
+          </div>
         </div>
         <div class="feature-card">
-          <h3 data-i18n="f3Title">Vùng an toàn &amp; Preview YT</h3>
-          <p data-i18n="f3Desc">Cảnh báo vùng bị che bởi đồng hồ thời lượng góc dưới phải và xem trước ở cỡ Desktop / Mobile.</p>
+          <div class="f-icon sky">▶</div>
+          <div>
+            <h3 data-i18n="f3Title">Vùng an toàn &amp; Xem trước kiểu YouTube</h3>
+            <p data-i18n="f3Desc">Hiện khung cảnh báo vùng bị che bởi đồng hồ thời lượng góc dưới phải và xem trước ở cỡ Desktop / Mobile.</p>
+          </div>
         </div>
         <div class="feature-card">
-          <h3 data-i18n="f4Title">Riêng tư tuyệt đối</h3>
-          <p data-i18n="f4Desc">Chạy 100% cục bộ trên máy của bạn, không gửi dữ liệu ra máy chủ ngoài, không theo dõi người dùng.</p>
+          <div class="f-icon emerald">🔒</div>
+          <div>
+            <h3 data-i18n="f4Title">An toàn &amp; Riêng tư tuyệt đối</h3>
+            <p data-i18n="f4Desc">Chạy 100% trên máy tính của bạn, không yêu cầu mật khẩu, không gửi dữ liệu ra máy chủ ngoài, không theo dõi người dùng.</p>
+          </div>
         </div>
       </section>
 
       <section id="install">
-        <h2 class="section-title" data-i18n="installTitle">Hướng dẫn cài đặt trong 1 phút (ai cũng làm được)</h2>
-        <p class="section-sub" data-i18n="installSub">
-          Chỉ cần làm đúng 4 bước đơn giản bên dưới — không cần biết lập trình!
-        </p>
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="installTitle">Hướng dẫn cài đặt trong 1 phút</h2>
+          <p class="section-sub" data-i18n="installSub">
+            Chỉ cần làm đúng 4 bước đơn giản bên dưới — ai cũng có thể tự cài được!
+          </p>
+        </div>
 
         <div class="steps">
           <div class="step">
@@ -478,14 +611,20 @@
             <div>
               <h3 data-i18n="s1Title">Tải file về máy và giải nén</h3>
               <p data-i18n="s1Desc">
-                Bấm nút <strong>Tải Extension miễn phí (.zip)</strong> ở trên. Sau khi tải xong, mở thư mục <em>Downloads</em> rồi giải nén file <code>.zip</code> ra thành 1 thư mục bình thường:
+                Bấm nút Tải Extension miễn phí (.zip) ở phía trên. Sau khi tải xong, mở thư mục Downloads rồi giải nén file .zip thành 1 thư mục bình thường:
               </p>
-              <p style="font-size: 13px; color: #a1a1aa" data-i18n="s1Os">
-                • <strong>Windows:</strong> Chuột phải vào file .zip → chọn <em>Extract All (Giải nén tất cả)</em>.<br />
-                • <strong>macOS:</strong> Nhấp đúp chuột vào file .zip là máy tự giải nén ra thư mục.
-              </p>
+              <div class="os-pills">
+                <div class="os-pill">
+                  <strong>Windows</strong>
+                  <span data-i18n="s1Win">Chuột phải vào file .zip → chọn Extract All (Giải nén tất cả).</span>
+                </div>
+                <div class="os-pill">
+                  <strong>macOS</strong>
+                  <span data-i18n="s1Mac">Nhấp đúp chuột vào file .zip là máy tự giải nén ra thư mục.</span>
+                </div>
+              </div>
               <div class="tip-box" data-i18n="s1Tip">
-                💡 <strong>Lưu ý nhỏ:</strong> Hãy cất thư mục vừa giải nén vào nơi gọn gàng (ví dụ trong <em>Documents</em>) và <strong>không xóa thư mục này</strong> sau khi cài nhé!
+                💡 Lưu ý nhỏ: Hãy cất thư mục vừa giải nén vào chỗ gọn gàng (như Documents) và đừng xóa thư mục này sau khi cài nhé!
               </div>
             </div>
           </div>
@@ -495,7 +634,7 @@
             <div>
               <h3 data-i18n="s2Title">Mở trang quản lý Tiện ích (Extensions) của trình duyệt</h3>
               <p data-i18n="s2Desc">
-                Bấm nút <strong>Copy</strong> bên dưới, mở một tab mới trên Chrome, dán vào thanh địa chỉ rồi nhấn <strong>Enter</strong>:
+                Bấm nút Copy bên dưới, mở một tab mới trên Chrome, dán vào thanh địa chỉ rồi nhấn Enter:
               </p>
               <div class="copy-bar">
                 <code>chrome://extensions</code>
@@ -509,7 +648,7 @@
             <div>
               <h3 data-i18n="s3Title">Bật công tắc "Chế độ dành cho nhà phát triển"</h3>
               <p data-i18n="s3Desc">
-                Nhìn ở <strong>góc trên cùng bên phải</strong> màn hình, gạt nút <strong>Chế độ dành cho nhà phát triển (Developer mode)</strong> sang màu xanh:
+                Nhìn ở góc trên cùng bên phải màn hình, gạt nút Chế độ dành cho nhà phát triển (Developer mode) sang màu xanh:
               </p>
               <div class="ui-mockup">
                 <span>Chrome Extensions</span>
@@ -526,11 +665,11 @@
             <div>
               <h3 data-i18n="s4Title">Chọn thư mục vừa giải nén là xong!</h3>
               <p data-i18n="s4Desc">
-                Bấm nút <strong>Tải tiện ích đã giải nén (Load unpacked)</strong> vừa hiện ra ở <strong>góc trên bên trái</strong> → chọn đúng thư mục bạn đã giải nén ở Bước 1 → bấm <strong>Select Folder</strong>.
+                Bấm nút Tải tiện ích đã giải nén (Load unpacked) vừa hiện ra ở góc trên bên trái → chọn đúng thư mục bạn đã giải nén ở Bước 1 → bấm Select Folder.
               </p>
               <div class="ui-mockup">
                 <span class="fake-chrome-btn" data-i18n="loadUnpackedBtn">Tải tiện ích đã giải nén (Load unpacked)</span>
-                <span style="color: #34d399; font-weight: 600" data-i18n="doneLabel">✓ Mở studio.youtube.com và dùng ngay!</span>
+                <span style="color: #34d399; font-weight: 700" data-i18n="doneLabel">✓ Mở studio.youtube.com và dùng ngay!</span>
               </div>
             </div>
           </div>
@@ -538,28 +677,32 @@
       </section>
 
       <section class="faq">
-        <h2 class="section-title" data-i18n="faqTitle">Câu hỏi thường gặp</h2>
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="faqTitle">Câu hỏi thường gặp</h2>
+        </div>
 
-        <details>
-          <summary data-i18n="q1">Cài cách này có an toàn không? Có bị mất kênh YouTube không?</summary>
-          <p data-i18n="a1">
-            Hoàn toàn an toàn. Extension chạy 100% trên máy tính của bạn, không yêu cầu mật khẩu, không có máy chủ thu thập dữ liệu và toàn bộ mã nguồn đều công khai trên GitHub để mọi người kiểm tra.
-          </p>
-        </details>
+        <div class="faq-list">
+          <details>
+            <summary data-i18n="q1">Cài cách này có an toàn không? Có ảnh hưởng đến kênh YouTube không?</summary>
+            <p data-i18n="a1">
+              Hoàn toàn an toàn. Tiện ích chạy 100% trên máy tính của bạn, không yêu cầu nhập mật khẩu tài khoản Google, không có máy chủ thu thập dữ liệu hay theo dõi hoạt động của bạn.
+            </p>
+          </details>
 
-        <details>
-          <summary data-i18n="q2">Nếu có phiên bản mới thì cập nhật như thế nào?</summary>
-          <p data-i18n="a2">
-            Bạn chỉ cần tải file .zip bản mới về, giải nén ghi đè vào thư mục cũ (hoặc đổi thư mục), sau đó vào chrome://extensions bấm biểu tượng mũi tên xoay tròn (Reload). Toàn bộ template bạn đã lưu vẫn được giữ nguyên!
-          </p>
-        </details>
+          <details>
+            <summary data-i18n="q2">Khi có phiên bản mới thì cập nhật như thế nào?</summary>
+            <p data-i18n="a2">
+              Bạn chỉ cần quay lại trang này tải file .zip mới về, giải nén ghi đè vào thư mục cũ, rồi vào chrome://extensions bấm biểu tượng mũi tên xoay tròn (Reload). Toàn bộ template bạn đã lưu vẫn được giữ nguyên!
+            </p>
+          </details>
 
-        <details>
-          <summary data-i18n="q3">Tại sao bấm Lưu lên YouTube lại thấy mở nhanh 1 tab nền rồi tự đóng?</summary>
-          <p data-i18n="a3">
-            Vì extension giúp bạn dùng miễn phí không cần cấu hình Google API, nên khi bấm Lưu từ trang danh sách video, extension sẽ mở trang chỉnh sửa video ở tab nền, tự nạp ảnh và bấm Lưu giúp bạn rồi tự đóng tab lại.
-          </p>
-        </details>
+          <details>
+            <summary data-i18n="q3">Tại sao bấm Lưu lên YouTube lại thấy mở nhanh 1 tab nền rồi tự đóng?</summary>
+            <p data-i18n="a3">
+              Để bạn dùng miễn phí hoàn toàn mà không cần đăng nhập hay thiết lập phức tạp, khi bấm Lưu từ trang danh sách video, tiện ích sẽ tự mở trang chỉnh sửa video ở tab nền, nạp ảnh và bấm Lưu giúp bạn rồi tự đóng lại.
+            </p>
+          </details>
+        </div>
       </section>
 
       <footer>
@@ -569,76 +712,62 @@
             YouTube: Lập trình FullStack
           </a>
         </div>
-        <div style="display: flex; gap: 16px">
+        <div>
           <a href="./privacy-policy.html" data-i18n="privacyLink">Chính sách quyền riêng tư</a>
-          <a id="repo-link" href="#" target="_blank" rel="noreferrer">GitHub</a>
         </div>
       </footer>
     </div>
 
     <script>
-      // Auto-detect GitHub repository when hosted on GitHub Pages (<user>.github.io/<repo>/)
-      // If using a custom domain, set DEFAULT_GITHUB_REPO = 'username/repo-name'
-      const DEFAULT_GITHUB_REPO = '';
+      const DEFAULT_GITHUB_REPO = 'thanhmati/ytb-thumbnail-studio';
 
       function detectRepoSlug() {
-        if (DEFAULT_GITHUB_REPO) return DEFAULT_GITHUB_REPO;
         const host = window.location.hostname;
         if (host.endsWith('.github.io')) {
           const owner = host.replace('.github.io', '');
           const repo = window.location.pathname.split('/').filter(Boolean)[0] || '';
           if (owner && repo) return `${owner}/${repo}`;
         }
-        return '';
+        return DEFAULT_GITHUB_REPO;
       }
 
       const repoSlug = detectRepoSlug();
       const downloadBtn = document.getElementById('download-btn');
-      const releasesBtn = document.getElementById('releases-btn');
-      const repoLink = document.getElementById('repo-link');
-
-      if (repoSlug) {
-        downloadBtn.href = `https://github.com/${repoSlug}/releases/latest/download/thumbnail-studio-for-youtube-latest.zip`;
-        releasesBtn.href = `https://github.com/${repoSlug}/releases`;
-        repoLink.href = `https://github.com/${repoSlug}`;
-      } else {
-        downloadBtn.href = '../release/thumbnail-studio-for-youtube-latest.zip';
-        releasesBtn.href = '#install';
-        repoLink.href = 'https://www.youtube.com/@laptrinhfullstack';
-      }
+      downloadBtn.href = `https://github.com/${repoSlug}/releases/latest/download/thumbnail-studio-for-youtube-latest.zip`;
 
       const I18N = {
         vi: {
           brandTitle: 'Thumbnail Studio cho YouTube',
           brandSub: 'Bởi Đỗ Tấn Thành • Lập trình FullStack',
-          badge: '✓ Miễn phí 100% • Không cần cấu hình API / OAuth',
+          badge: '✓ Miễn phí 100% • Cài đặt dễ dàng trong 1 phút',
           heroTitle: 'Chỉnh sửa & Cập nhật hàng loạt Thumbnail ngay trên YouTube Studio',
           heroDesc:
             'Thêm chữ tiếng Việt, nhãn số tập, logo, lưu template dùng lại và xem trước kiểu YouTube Desktop & Mobile trực tiếp ngay trong tab YouTube Studio của bạn.',
           downloadBtn: 'Tải Extension miễn phí (.zip)',
-          allReleasesBtn: 'Xem tất cả phiên bản trên GitHub',
+          guideBtn: 'Xem hướng dẫn cài (1 phút)',
           browsersNote:
             'Hoạt động mượt trên Google Chrome, Microsoft Edge, Brave, Cốc Cốc và Arc (Windows & macOS).',
-          f1Title: 'Sửa trực tiếp trên Studio',
+          f1Title: 'Sửa trực tiếp trên YouTube Studio',
           f1Desc:
-            'Bấm nút ✎ Sửa trên từng video hoặc tick chọn nhiều video để sửa hàng loạt không cần mở phần mềm ngoài.',
-          f2Title: 'Font tiếng Việt đẹp sẵn',
+            'Bấm nút Sửa trên từng video hoặc tick chọn nhiều video để cập nhật hàng loạt không cần dùng phần mềm thiết kế ngoài.',
+          f2Title: 'Font tiếng Việt đẹp & Logo nhanh',
           f2Desc:
-            'Tích hợp sẵn 6 font tiếng Việt sắc nét, viền chữ, đổ bóng, nhãn số tập, dán logo bằng Ctrl/Cmd+V.',
-          f3Title: 'Vùng an toàn & Preview YT',
+            'Tích hợp sẵn 6 font tiếng Việt sắc nét, viền chữ, đổ bóng, nhãn số tập tự tăng, dán logo trực tiếp bằng Ctrl/Cmd+V.',
+          f3Title: 'Vùng an toàn & Xem trước kiểu YouTube',
           f3Desc:
-            'Cảnh báo vùng bị che bởi đồng hồ thời lượng góc dưới phải và xem trước ở cỡ Desktop / Mobile.',
-          f4Title: 'Riêng tư tuyệt đối',
+            'Hiện khung cảnh báo vùng bị che bởi đồng hồ thời lượng góc dưới phải và xem trước ở cỡ Desktop / Mobile.',
+          f4Title: 'An toàn & Riêng tư tuyệt đối',
           f4Desc:
-            'Chạy 100% cục bộ trên máy của bạn, không gửi dữ liệu ra máy chủ ngoài, không theo dõi người dùng.',
-          installTitle: 'Hướng dẫn cài đặt trong 1 phút (ai cũng làm được)',
-          installSub: 'Chỉ cần làm đúng 4 bước đơn giản bên dưới — không cần biết lập trình!',
+            'Chạy 100% trên máy tính của bạn, không yêu cầu mật khẩu, không gửi dữ liệu ra máy chủ ngoài, không theo dõi người dùng.',
+          installTitle: 'Hướng dẫn cài đặt trong 1 phút',
+          installSub: 'Chỉ cần làm đúng 4 bước đơn giản bên dưới — ai cũng có thể tự cài được!',
           s1Title: 'Tải file về máy và giải nén',
           s1Desc:
-            'Bấm nút Tải Extension miễn phí (.zip) ở trên. Sau khi tải xong, mở thư mục Downloads rồi giải nén file .zip ra thành 1 thư mục bình thường:',
-          s1Os: '• Windows: Chuột phải vào file .zip → chọn Extract All (Giải nén tất cả). | macOS: Nhấp đúp vào file .zip để máy tự giải nén.',
+            'Bấm nút Tải Extension miễn phí (.zip) ở phía trên. Sau khi tải xong, mở thư mục Downloads rồi giải nén file .zip thành 1 thư mục bình thường:',
+          s1Win: 'Chuột phải vào file .zip → chọn Extract All (Giải nén tất cả).',
+          s1Mac: 'Nhấp đúp chuột vào file .zip là máy tự giải nén ra thư mục.',
           s1Tip:
-            '💡 Lưu ý nhỏ: Hãy cất thư mục vừa giải nén vào nơi gọn gàng (ví dụ trong Documents) và không xóa thư mục này sau khi cài nhé!',
+            '💡 Lưu ý nhỏ: Hãy cất thư mục vừa giải nén vào chỗ gọn gàng (như Documents) và đừng xóa thư mục này sau khi cài nhé!',
           s2Title: 'Mở trang quản lý Tiện ích (Extensions) của trình duyệt',
           s2Desc:
             'Bấm nút Copy bên dưới, mở một tab mới trên Chrome, dán vào thanh địa chỉ rồi nhấn Enter:',
@@ -654,49 +783,50 @@
           loadUnpackedBtn: 'Tải tiện ích đã giải nén (Load unpacked)',
           doneLabel: '✓ Mở studio.youtube.com và dùng ngay!',
           faqTitle: 'Câu hỏi thường gặp',
-          q1: 'Cài cách này có an toàn không? Có bị mất kênh YouTube không?',
-          a1: 'Hoàn toàn an toàn. Extension chạy 100% trên máy tính của bạn, không yêu cầu mật khẩu, không có máy chủ thu thập dữ liệu và toàn bộ mã nguồn đều công khai trên GitHub để mọi người kiểm tra.',
-          q2: 'Nếu có phiên bản mới thì cập nhật như thế nào?',
-          a2: 'Bạn chỉ cần tải file .zip bản mới về, giải nén ghi đè vào thư mục cũ, sau đó vào chrome://extensions bấm biểu tượng mũi tên xoay tròn (Reload). Toàn bộ template bạn đã lưu vẫn được giữ nguyên!',
+          q1: 'Cài cách này có an toàn không? Có ảnh hưởng đến kênh YouTube không?',
+          a1: 'Hoàn toàn an toàn. Tiện ích chạy 100% trên máy tính của bạn, không yêu cầu nhập mật khẩu tài khoản Google, không có máy chủ thu thập dữ liệu hay theo dõi hoạt động của bạn.',
+          q2: 'Khi có phiên bản mới thì cập nhật như thế nào?',
+          a2: 'Bạn chỉ cần quay lại trang này tải file .zip mới về, giải nén ghi đè vào thư mục cũ, rồi vào chrome://extensions bấm biểu tượng mũi tên xoay tròn (Reload). Toàn bộ template bạn đã lưu vẫn được giữ nguyên!',
           q3: 'Tại sao bấm Lưu lên YouTube lại thấy mở nhanh 1 tab nền rồi tự đóng?',
-          a3: 'Vì extension giúp bạn dùng miễn phí không cần cấu hình Google API, nên khi bấm Lưu từ trang danh sách video, extension sẽ mở trang chỉnh sửa video ở tab nền, tự nạp ảnh và bấm Lưu giúp bạn rồi tự đóng tab lại.',
+          a3: 'Để bạn dùng miễn phí hoàn toàn mà không cần đăng nhập hay thiết lập phức tạp, khi bấm Lưu từ trang danh sách video, tiện ích sẽ tự mở trang chỉnh sửa video ở tab nền, nạp ảnh và bấm Lưu giúp bạn rồi tự đóng lại.',
           footerBy: 'Phát triển bởi',
           privacyLink: 'Chính sách quyền riêng tư',
         },
         en: {
           brandTitle: 'Thumbnail Studio for YouTube',
           brandSub: 'By Đỗ Tấn Thành • Lập trình FullStack',
-          badge: '✓ 100% Free • Zero API / OAuth Setup',
+          badge: '✓ 100% Free • Easy 1-Minute Install',
           heroTitle: 'Edit & Bulk-Update Thumbnails Right Inside YouTube Studio',
           heroDesc:
             'Add bold text, episode badges, logos, reusable templates, and live YouTube Desktop & Mobile previews directly inside your YouTube Studio tab.',
           downloadBtn: 'Download Free Extension (.zip)',
-          allReleasesBtn: 'View All GitHub Releases',
+          guideBtn: '1-Minute Install Guide',
           browsersNote:
             'Works smoothly on Google Chrome, Microsoft Edge, Brave, Cốc Cốc, and Arc (Windows & macOS).',
-          f1Title: 'Built right into Studio',
+          f1Title: 'Built right into YouTube Studio',
           f1Desc:
-            'Click Edit on any video row or select multiple videos to bulk-update thumbnails without leaving YouTube Studio.',
-          f2Title: 'Crisp Fonts & Layers',
+            'Click Edit on any video row or select multiple videos to bulk-update thumbnails without switching to external design apps.',
+          f2Title: 'Crisp Fonts & Quick Logos',
           f2Desc:
-            'Includes 6 bundled offline fonts, text stroke, drop shadow, pill badges, and instant Ctrl/Cmd+V logo paste.',
-          f3Title: 'Safe-Zone & Live Previews',
+            'Includes 6 bundled offline fonts, text outlines, drop shadows, auto-numbering badges, and instant Ctrl/Cmd+V logo paste.',
+          f3Title: 'Safe-Zone & Live YouTube Previews',
           f3Desc:
-            'Preview your thumbnail in real YouTube Desktop and Mobile cards with a bottom-right timestamp guide.',
-          f4Title: '100% Private & Local',
+            'Check how your thumbnail looks in real YouTube Desktop and Mobile feeds with a bottom-right timestamp safe-zone guide.',
+          f4Title: '100% Private & Safe',
           f4Desc:
-            'Everything runs locally in your browser. Zero tracking, zero external servers, open-source on GitHub.',
-          installTitle: '1-Minute Installation Guide (No Tech Skills Needed)',
-          installSub: 'Follow these 4 simple steps to install on Chrome, Edge, or Brave:',
+            'Runs completely locally on your computer. No account passwords required, zero tracking, and zero external data servers.',
+          installTitle: '1-Minute Installation Guide',
+          installSub: 'Just follow these 4 simple steps — no technical skills needed!',
           s1Title: 'Download and unzip the file',
           s1Desc:
-            'Click Download Free Extension (.zip) above. Open your Downloads folder and extract the .zip file into a normal folder:',
-          s1Os: '• Windows: Right-click the .zip file → Extract All. | macOS: Double-click the .zip file to unzip.',
+            'Click Download Free Extension (.zip) above. Open your Downloads folder and extract the .zip file into a regular folder:',
+          s1Win: 'Right-click the .zip file → choose Extract All.',
+          s1Mac: 'Double-click the .zip file to automatically unzip it into a folder.',
           s1Tip:
-            '💡 Tip: Keep the extracted folder somewhere tidy (like Documents) and do not delete it after installing.',
-          s2Title: 'Open Chrome Extensions page',
+            '💡 Quick tip: Keep the extracted folder somewhere tidy (like Documents) and do not delete it after installing.',
+          s2Title: 'Open your browser’s Extensions page',
           s2Desc:
-            'Click Copy below, open a new tab in Chrome, paste into the address bar, and press Enter:',
+            'Click Copy below, open a new Chrome tab, paste it into the address bar, and press Enter:',
           copyBtn: 'Copy',
           copiedBtn: 'Copied!',
           s3Title: 'Turn on "Developer mode"',
@@ -704,16 +834,16 @@
           devModeLabel: 'Developer mode',
           s4Title: 'Select your unzipped folder — done!',
           s4Desc:
-            'Click Load unpacked in the top-left corner → choose the folder you extracted in Step 1 → click Select Folder.',
+            'Click Load unpacked in the top-left corner → select the folder you extracted in Step 1 → click Select Folder.',
           loadUnpackedBtn: 'Load unpacked',
           doneLabel: '✓ Open studio.youtube.com and start editing!',
           faqTitle: 'Frequently Asked Questions',
           q1: 'Is this safe for my YouTube channel?',
-          a1: 'Yes. The extension runs 100% locally in your browser, never asks for your password, sends zero data to external servers, and is open-source on GitHub.',
+          a1: 'Completely safe. Everything runs locally on your computer, never asks for your Google password, and sends zero data to external servers.',
           q2: 'How do I update when a new version comes out?',
-          a2: 'Download the new .zip file, extract it over your existing folder, then click the Reload icon in chrome://extensions. All your saved templates stay intact.',
+          a2: 'Return to this page to download the new .zip file, extract it over your old folder, and click the Reload icon on chrome://extensions. Your saved templates stay intact.',
           q3: 'Why does a background tab briefly open when saving from the video list?',
-          a3: 'To work completely free without requiring Google API keys, the extension opens the video edit page in a background tab, uploads your thumbnail, clicks Save, and automatically closes the tab.',
+          a3: 'To keep everything 100% free with zero complex setup, saving from the video list opens the video edit page in a background tab, uploads your thumbnail, clicks Save, and closes it automatically.',
           footerBy: 'Created by',
           privacyLink: 'Privacy Policy',
         },
