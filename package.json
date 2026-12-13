@@ -2,12 +2,12 @@
   "name": "ytb-thumbnail-studio",
   "version": "1.0.3",
   "private": true,
-  "description": "Chrome Extension chỉnh sửa thumbnail nhanh & hàng loạt ngay trên YouTube Studio",
+  "description": "Chrome Extension ch\u1ec9nh s\u1eeda thumbnail nhanh & h\u00e0ng lo\u1ea1t ngay tr\u00ean YouTube Studio",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "node init && vite",
     "icons": "node scripts/generate-icons.mjs",
-    "build": "node scripts/generate-icons.mjs && tsc --noEmit && node scripts/build.mjs",
+    "build": "node init && node scripts/generate-icons.mjs && tsc --noEmit && node scripts/build.mjs",
     "zip": "pnpm build && node scripts/zip.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
@@ -19,8 +19,10 @@
     "@fontsource/montserrat": "^5.2.5",
     "@fontsource/oswald": "^5.2.5",
     "@fontsource/roboto": "^5.2.5",
+    "dotenv": "^8.2.0",
     "konva": "^9.3.20",
     "lucide-react": "^0.511.0",
+    "node-fetch": "^3.3.2",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-konva": "^19.0.4"
